@@ -1,6 +1,6 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net48</TargetFramework>
+    <TargetFramework>netstandard2.1</TargetFramework>
     <OutputType>Library</OutputType>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
 	  <LangVersion>latest</LangVersion>
@@ -47,8 +47,9 @@
 			<HintPath>$(ManagedPath)UnityEngine.InputLegacyModule.dll</HintPath>
 			<Private>False</Private>
 		</Reference>
-		<Reference Include="UnityExplorer.Standalone.Mono">
-		  <HintPath>lib\UnityExplorer.STANDALONE.Mono.dll</HintPath>
+		<Reference Include="UnityExplorer.Standalone.Mono.Unity6">
+		  <HintPath>lib\UnityExplorer.STANDALONE.Mono.Unity6.dll</HintPath>
+		  <Private>True</Private>
 		</Reference>
 		<Reference Include="UniverseLib.Mono">
 		  <HintPath>lib\UniverseLib.Mono.dll</HintPath>
@@ -56,7 +57,9 @@
 	</ItemGroup>
 	<ItemGroup>
 		<PackageReference Include="Newtonsoft.json" Version="13.0.3" ExcludeAssets="runtime" />
-		<PackageReference Include="Lib.harmony" Version="2.3.3" />
+		<PackageReference Include="Lib.harmony" Version="2.3.3">
+		  <ExcludeAssets>runtime</ExcludeAssets>
+		</PackageReference>
 		<PackageReference Include="Microsoft.CSharp" Version="4.7.0" />
 		<PackageReference Include="System.Data.DataSetExtensions" Version="4.5.0" />
 	</ItemGroup>
@@ -74,7 +77,7 @@
 		<Delete Files="@(ArtifactFiles)" />
 	</Target>
 	<Target Name="PostBuild" AfterTargets="PostBuildEvent">
-		<Exec Command="@echo off&#xD;&#xA;set deployDir=&quot;$(WorkshopPath)&quot;&#xD;&#xA;&#xD;&#xA;xcopy /f /y &quot;../modmanifest.json&quot; &quot;$(TargetDir)&quot;&#xD;&#xA;&#xD;&#xA;if '$(SteamId)'=='' (echo SteamId in project not set.  Aborting Workshop Deployment &amp;&amp; exit)&#xD;&#xA;echo deploying to %25deployDir%25&#xD;&#xA;&#xD;&#xA;mkdir &quot;$(WorkshopPath)&quot;&#xD;&#xA;&#xD;&#xA;xcopy /f /y &quot;$(ProjectDir)../media/thumbnail.png&quot; %25deployDir%25&#xD;&#xA;xcopy /f /y &quot;$(ProjectDir)../modmanifest.json&quot; %25deployDir%25&#xD;&#xA;&#xD;&#xA;xcopy /f /y   &quot;$(TargetDir)$(TargetName).*&quot; %25deployDir%25&#xD;&#xA;xcopy /f /y   &quot;$(TargetDir)UnityExplorer.STANDALONE.Mono.dll&quot; %25deployDir%25&#xD;&#xA;xcopy /f /y   &quot;$(TargetDir)UniverseLib.Mono.dll&quot; %25deployDir%25&#xD;&#xA;&#xD;&#xA;echo &quot;$(WorkshopPath)$(TargetName).pdb&quot;&#xD;&#xA;echo '$(Configuration)'=='Release'&#xD;&#xA;&#xD;&#xA;if '$(Configuration)'=='Release' (del &quot;$(WorkshopPath)$(TargetName).pdb&quot;)&#xD;&#xA;" />
+		<Exec Command="@echo off&#xD;&#xA;set deployDir=&quot;$(WorkshopPath)&quot;&#xD;&#xA;&#xD;&#xA;xcopy /f /y &quot;../modmanifest.json&quot; &quot;$(TargetDir)&quot;&#xD;&#xA;&#xD;&#xA;if '$(SteamId)'=='' (echo SteamId in project not set.  Aborting Workshop Deployment &amp;&amp; exit)&#xD;&#xA;echo deploying to %25deployDir%25&#xD;&#xA;&#xD;&#xA;mkdir &quot;$(WorkshopPath)&quot;&#xD;&#xA;&#xD;&#xA;xcopy /f /y &quot;$(ProjectDir)../media/thumbnail.png&quot; %25deployDir%25&#xD;&#xA;xcopy /f /y &quot;$(ProjectDir)../modmanifest.json&quot; %25deployDir%25&#xD;&#xA;&#xD;&#xA;xcopy /f /y   &quot;$(TargetDir)$(TargetName).*&quot; %25deployDir%25&#xD;&#xA;xcopy /f /y   &quot;$(TargetDir)UnityExplorer.STANDALONE.Mono.Unity6.dll&quot; %25deployDir%25&#xD;&#xA;xcopy /f /y   &quot;$(TargetDir)UniverseLib.Mono.dll&quot; %25deployDir%25&#xD;&#xA;&#xD;&#xA;echo &quot;$(WorkshopPath)$(TargetName).pdb&quot;&#xD;&#xA;echo '$(Configuration)'=='Release'&#xD;&#xA;&#xD;&#xA;if '$(Configuration)'=='Release' (del &quot;$(WorkshopPath)$(TargetName).pdb&quot;)&#xD;&#xA;" />
 		<ItemGroup>
 			<WorkshopSourceFile Include="$(WorkshopPath)*.*" />
 			<PackageRemoveFiles Include="$(PackageFolder)$(TargetName)/*.pdb" />
@@ -93,9 +96,6 @@
 		<ZipDirectory SourceDirectory="$(PackageFolder)" DestinationFile="$(PackageFolder)../$(TargetName).zip" Overwrite="true" />
 	</Target>
 	<ItemGroup>
-	  <None Update="lib\UnityExplorer.STANDALONE.Mono.dll">
-	    <CopyToOutputDirectory>Never</CopyToOutputDirectory>
-	  </None>
 	  <None Update="lib\UniverseLib.Mono.dll">
 	    <CopyToOutputDirectory>Never</CopyToOutputDirectory>
 	  </None>

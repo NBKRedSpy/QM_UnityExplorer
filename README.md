@@ -6,6 +6,10 @@ Unity Explorer for Quasimorph
 
 Uses https://github.com/NBKRedSpy/UnityExplorer-Standalone-Harmony which is a fork of https://github.com/sinai-dev/UnityExplorer
 
+Unity Explorer startup messages and errors are written to the game's `Player.log` with the `[UnityExplorer]` prefix.
+The bundled Explorer DLL is built for Quasimorph's Unity 6000.6 API. See the fork's README
+for the Unity 6000.6 build and dependency-merging instructions.
+
 # Configuration
 
 ## Unity Explorer Specific Configuration
@@ -29,7 +33,5 @@ Thanks!
 Source code is available on GitHub at https://github.com/NBKRedSpy/QM_UnityExplorer
 
 # Change Log
-## 1.1.0
-* Added option to disable UE instead of needing to remove the mod.
-* Added optional MCM support.
+[Change Log](https://github.com/NBKRedSpy/QM_UnityExplorer/blob/main/CHANGELOG.md)
 

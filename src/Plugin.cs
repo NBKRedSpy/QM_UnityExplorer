@@ -24,8 +24,13 @@ namespace QM_UnityExplorer
 
         private static McmConfiguration McmConfiguration;
 
+        private static ExplorerStandalone ExplorerStandalone;
 
-        [Hook(ModHookType.AfterConfigsLoaded)]
+        [ThreadStatic]
+        private static bool _loggingExplorerMessage;
+
+
+        [Hook(ModHookType.MainMenuStarted)]
         public static void AfterConfig(IModContext context)
         {
             Directory.CreateDirectory(ConfigDirectories.ModPersistenceFolder);
@@ -37,9 +42,43 @@ namespace QM_UnityExplorer
 
             if(Config.Enabled)
             {
-                ExplorerStandalone.CreateInstance();
+                if (ExplorerStandalone == null)
+                {
+                    UnityExplorer.ExplorerStandalone.OnLog -= LogExplorerMessage;
+                    UnityExplorer.ExplorerStandalone.OnLog += LogExplorerMessage;
+                    ExplorerStandalone = UnityExplorer.ExplorerStandalone.CreateInstance();
+                }
             }
             
+        }
+
+        private static void LogExplorerMessage(string message, LogType logType)
+        {
+            if (_loggingExplorerMessage)
+                return;
+
+            try
+            {
+                _loggingExplorerMessage = true;
+                switch (logType)
+                {
+                    case LogType.Warning:
+                        Logger.LogWarning($"[UnityExplorer] {message}");
+                        break;
+                    case LogType.Error:
+                    case LogType.Exception:
+                    case LogType.Assert:
+                        Logger.LogError($"[UnityExplorer] {message}");
+                        break;
+                    default:
+                        Logger.Log($"[UnityExplorer] {message}");
+                        break;
+                }
+            }
+            finally
+            {
+                _loggingExplorerMessage = false;
+            }
         }
      
     }
