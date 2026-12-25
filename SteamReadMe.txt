@@ -5,10 +5,6 @@ Unity Explorer for Quasimorph
 
 Uses https://github.com/NBKRedSpy/UnityExplorer-Standalone-Harmony which is a fork of https://github.com/sinai-dev/UnityExplorer
 
-Unity Explorer startup messages and errors are written to the game's [i]Player.log[/i] with the [i][UnityExplorer][/i] prefix.
-The bundled Explorer DLL is built for Quasimorph's Unity 6000.6 API. See the fork's README
-for the Unity 6000.6 build and dependency-merging instructions.
-
 [h1]Configuration[/h1]
 
 [h2]Unity Explorer Specific Configuration[/h2]
