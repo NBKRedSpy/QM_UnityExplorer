@@ -33,7 +33,5 @@ Thanks!
 Source code is available on GitHub at https://github.com/NBKRedSpy/QM_UnityExplorer
 
 # Change Log
-## 1.1.0
-* Added option to disable UE instead of needing to remove the mod.
-* Added optional MCM support.
+[Change Log](https://github.com/NBKRedSpy/QM_UnityExplorer/blob/main/CHANGELOG.md)
 
