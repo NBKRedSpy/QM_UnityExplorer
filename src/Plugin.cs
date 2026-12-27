@@ -30,8 +30,8 @@ namespace QM_UnityExplorer
         private static bool _loggingExplorerMessage;
 
 
-        [Hook(ModHookType.MainMenuStarted)]
-        public static void AfterConfig(IModContext context)
+        [Hook(ModHookType.AfterBootstrap)]
+        public static void AfterBootstrap(IModContext context)
         {
             Directory.CreateDirectory(ConfigDirectories.ModPersistenceFolder);
 
