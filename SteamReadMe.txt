@@ -5,6 +5,13 @@ Unity Explorer for Quasimorph
 
 Uses https://github.com/NBKRedSpy/UnityExplorer-Standalone-Harmony which is a fork of https://github.com/sinai-dev/UnityExplorer
 
+[h1]Assembly-CSharp Log Warning Note[/h1]
+
+The Player.log will show the following warning and can be ignored:
+[i]Multiple loaded assemblies share the simple name 'Assembly-CSharp'. Type resolution will use the first registered. Avoid asmdef name collisions.[/i]
+
+This is due to how Unity Explorer scans for dlls and has no effect.  It is just trying to reload the game's Assembly-CSharp.dll
+
 [h1]Configuration[/h1]
 
 [h2]Unity Explorer Specific Configuration[/h2]
